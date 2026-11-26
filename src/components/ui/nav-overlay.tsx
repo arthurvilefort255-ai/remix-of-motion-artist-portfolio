@@ -10,6 +10,7 @@ interface NavOverlayProps {
 const NAV_LINKS = [
   { label: "Início", to: "/", type: "link" as const },
   { label: "Fotos", to: "/fotos", type: "link" as const },
+  { label: "Projeto", to: "/projeto", type: "link" as const },
   { label: "Inspirações", to: "/inspiracoes", type: "link" as const },
   { label: "Sobre", to: "/sobre", type: "link" as const },
 ];

@@ -1,7 +1,7 @@
 # Roadmap
 
 ## Carta pessoal — concluído
-- Integrar a carta pessoal ao final do Início, com texto integral, papel texturizado, assinatura e animação suave.
+- Apresentar a carta na página exclusiva “Projeto”, acessível pelo menu, com texto integral, papel texturizado, assinatura e animação suave.
 - Validar leitura sem transbordamento em computador, tablet e celulares, respeitando a preferência por movimento reduzido.
 
 ## Concluído

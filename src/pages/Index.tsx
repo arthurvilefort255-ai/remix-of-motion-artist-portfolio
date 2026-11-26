@@ -3,7 +3,6 @@ import { useInView } from "framer-motion";
 import { HeroSection } from "@/components/ui/hero-section";
 import { PhotoGrid } from "@/components/ui/photo-grid";
 import { SiteHeader } from "@/components/ui/site-header";
-import { PersonalLetter } from "@/components/personal-letter";
 import { sessoes, type FotoComSessao } from "@/lib/sessoes";
 
 function selecionarFotos(): FotoComSessao[] {
@@ -37,7 +36,6 @@ const Index = () => {
       <div ref={gridRef}>
         <PhotoGrid fotos={fotos.slice(12)} />
       </div>
-      <PersonalLetter />
     </div>
   );
 };

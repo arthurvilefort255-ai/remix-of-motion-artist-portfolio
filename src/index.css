@@ -216,6 +216,15 @@ All colors MUST be HSL.
 }
 
 /* A preserved sheet of paper; all treatment stays local to the letter. */
+.project-page {
+  background-color: var(--letter-surround);
+  color: var(--letter-ink);
+}
+
+.project-page .personal-letter {
+  padding-top: 40px;
+}
+
 .personal-letter {
   background: var(--letter-surround);
   padding: 112px 40px 128px;
