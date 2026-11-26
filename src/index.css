@@ -12,6 +12,13 @@ All colors MUST be HSL.
   --hero-paragraphs: #262524d9;
   --hero-border: #20201e4d;
   --hero-red: #9b2b34;
+  --letter-surround: hsl(40 23% 90%);
+  --letter-paper: hsl(43 44% 95%);
+  --letter-ink: hsl(26 19% 24%);
+  --letter-detail: hsl(25 18% 36%);
+  --letter-edge: hsl(36 22% 65% / 0.18);
+  --letter-shadow: 0 2px 3px hsl(28 22% 28% / 0.04), 0 15px 45px hsl(28 22% 28% / 0.08), 0 45px 85px -45px hsl(28 22% 28% / 0.15);
+  --letter-grain: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='grain'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.78' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Cpath fill='%23000' filter='url(%23grain)' opacity='.15' d='M0 0h180v180H0z'/%3E%3C/svg%3E");
   --background: hsl(0 0% 100%);
   --foreground: hsl(240 10% 3.9%);
   --card: hsl(0 0% 100%);
@@ -205,5 +212,102 @@ All colors MUST be HSL.
 
   .hide-scrollbar::-webkit-scrollbar {
     display: none;
+  }
+}
+
+/* A preserved sheet of paper; all treatment stays local to the letter. */
+.personal-letter {
+  background: var(--letter-surround);
+  padding: 112px 40px 128px;
+  perspective: 1400px;
+  letter-spacing: 0;
+}
+
+.personal-letter__paper {
+  position: relative;
+  isolation: isolate;
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 80px 96px 88px;
+  background-color: var(--letter-paper);
+  color: var(--letter-ink);
+  box-shadow: var(--letter-shadow);
+  border: 1px solid var(--letter-edge);
+  transform-origin: center top;
+}
+
+.personal-letter__paper::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-image: var(--letter-grain);
+  background-size: 180px 180px;
+  opacity: 0.22;
+  pointer-events: none;
+}
+
+.personal-letter__title {
+  margin: 0 0 44px;
+  color: var(--letter-detail);
+  font-family: "Caveat", "Segoe Print", cursive;
+  font-size: 26px;
+  font-weight: 400;
+  line-height: 1.4;
+  text-align: center;
+}
+
+.personal-letter__body {
+  font-family: "Cormorant Garamond", "Baskerville", "Palatino Linotype", serif;
+  font-size: 24px;
+  font-weight: 500;
+  line-height: 1.65;
+  overflow-wrap: break-word;
+}
+
+.personal-letter__body p + p {
+  margin-top: 28px;
+}
+
+.personal-letter__signature {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  margin-top: 44px;
+  color: var(--letter-detail);
+  font-family: "Caveat", "Segoe Print", cursive;
+  font-size: 29px;
+  line-height: 1.3;
+}
+
+.personal-letter__signature span + span {
+  margin-top: 6px;
+  font-size: 36px;
+}
+
+@media (max-width: 767px) {
+  .personal-letter {
+    padding: 64px 20px 72px;
+  }
+
+  .personal-letter__paper {
+    padding: 48px 28px 52px;
+  }
+
+  .personal-letter__title {
+    margin-bottom: 32px;
+    font-size: 23px;
+  }
+
+  .personal-letter__body {
+    font-size: 21px;
+    line-height: 1.6;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .personal-letter__paper {
+    transform: none !important;
+    opacity: 1 !important;
   }
 }

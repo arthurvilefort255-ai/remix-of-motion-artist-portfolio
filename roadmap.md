@@ -1,5 +1,9 @@
 # Roadmap
 
+## Carta pessoal — concluído
+- Integrar a carta pessoal ao final do Início, com texto integral, papel texturizado, assinatura e animação suave.
+- Validar leitura sem transbordamento em computador, tablet e celulares, respeitando a preferência por movimento reduzido.
+
 ## Concluído
 - Personalizar identidade e traduzir todo o portfólio para português.
 - Criar sessões locais, páginas Fotos e Inspirações e navegação completa.
